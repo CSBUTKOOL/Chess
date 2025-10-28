@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chess Puzzle Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- chess.js CDN for move legality and simple engine logic -->
+  <script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.1/dist/chess.min.js"></script>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="container">
+    <h1>Chess Puzzle Trainer</h1>
+    <nav>
+      <button id="btn-train">Training</button>
+      <button id="btn-play">Play vs Computer</button>
+      <select id="category-select"></select>
+      <button id="btn-load">Load Puzzle</button>
+    </nav>
+
+    <div id="app">
+      <div id="board-area">
+        <div id="board"></div>
+        <div id="info"></div>
+      </div>
+
+      <div id="controls">
+        <div id="puzzle-desc"></div>
+        <div>
+          <label>Enter move (UCI or SAN): <input id="move-input" placeholder="e2e4 or Nf3"/> <button id="submit-move">Submit</button></label>
+        </div>
+        <div id="result"></div>
+        <div id="train-stats"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Includes 1000 sample puzzles. App uses chess.js for move legality.</p>
+    </footer>
+  </div>
+
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js").catch(err=>console.log("SW failed",err));
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
