@@ -3,10 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src 'self'; frame-ancestors 'self';" />
   <title>Chess Puzzle Trainer</title>
   <link rel="stylesheet" href="styles.css">
   <!-- chess.js CDN for move legality and simple engine logic -->
-  <script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.1/dist/chess.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.1/dist/chess.min.js"
+          integrity="sha384-+8OK/Ta08OlP6XcSJW4Do1qWO4hfh7evVvpuKY5UiQqYbaTu+udCP0S23PG62jlR"
+          crossorigin="anonymous"></script>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -40,11 +46,7 @@
     </footer>
   </div>
 
-  <script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("service-worker.js").catch(err=>console.log("SW failed",err));
-}
-</script>
+<script src="sw-register.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
